@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nantee - Your Personal Budgeting Companion</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS (Adapted from your provided styles) -->
+    <style>
+        :root {
+            /* ── Color Tokens (Light) ── */
+            --color-background: hsl(40 45% 97%);
+            --color-foreground: hsl(35 25% 20%);
+            --color-card: hsl(42 50% 95%);
+            --color-primary: hsl(25 60% 50%);
+            --color-secondary: hsl(35 30% 85%);
+            --color-success: hsl(145 60% 40%);
+            
+            /* ── Paper Scale ── */
+            --color-paper-white: #fffcf8;
+            --color-paper-cream: #fefcf3;
+            --color-paper-aged: #f5f0e6;
+            --color-paper-kraft: #d4c4b0;
+            --color-paper-lined: #fefcf3;
+
+            /* ── Font Families ── */
+            --font-primary: 'Lexend', sans-serif;
+        }
+
+        .dark {
+            --color-background: hsl(30 15% 12%);
+            --color-foreground: hsl(35 15% 90%);
+            --color-card: hsl(30 12% 15%);
+            --color-paper-white: #1f1c18;
+            --color-paper-cream: #24211d;
+            --color-paper-aged: #2d2924;
+            --color-paper-kraft: #1a1714;
+            --color-paper-lined: #24211d;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            background-color: var(--color-background);
+            color: var(--color-foreground);
+            transition: background-color 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+
+        /* ══════════════════════════════════════
+           PAPER TEXTURES
+           ══════════════════════════════════════ */
+        .paper-lined {
+            background-color: var(--color-paper-lined);
+            background-image: linear-gradient(rgba(180, 160, 120, 0.12) 1px, transparent 1px);
+            background-size: 100% 1.75rem;
+        }
+
+        .dark .paper-lined {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+        }
+
+        .paper-cream {
+            background: linear-gradient(135deg, var(--color-paper-cream) 0%, #faf6ed 100%);
+            border: 1px solid rgba(180, 160, 120, 0.25);
+            border-radius: 8px;
+        }
+
+        .paper-aged {
+            background: linear-gradient(135deg, var(--color-paper-aged) 0%, #e8dfc8 50%, #f0e8d5 100%);
+            box-shadow: 0 2px 8px rgba(139, 119, 82, 0.12);
+            border: 1px solid rgba(180, 160, 120, 0.3);
+            border-radius: 8px;
+        }
+
+        /* ══════════════════════════════════════
+           WASHI TAPE
+           ══════════════════════════════════════ */
+        .washi-tape {
+            position: relative;
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            font-weight: 600;
+            font-size: 0.7rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .washi-tape::before, .washi-tape::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 8px;
+            height: 100%;
+            background: inherit;
+            opacity: 0.6;
+        }
+
+        .washi-tape::before { left: -4px; transform: skewY(-3deg); }
+        .washi-tape::after { right: -4px; transform: skewY(3deg); }
+
+        .washi-pink { background: linear-gradient(180deg, #ffb3ba 0%, #ff8da1 100%); color: white; }
+        .washi-yellow { background: linear-gradient(180deg, #ffe082 0%, #ffc107 100%); color: #5d4e37; }
+        .washi-mint { background: linear-gradient(180deg, #b2dfdb 0%, #4db6ac 100%); color: white; }
+
+        /* ══════════════════════════════════════
+           COMPONENTS
+           ══════════════════════════════════════ */
+        .polaroid {
+            background: var(--color-paper-white);
+            padding: 0.75rem 0.75rem 2.5rem 0.75rem;
+            box-shadow: 3px 4px 12px rgba(0, 0, 0, 0.15);
+            transform: rotate(-2deg);
+            transition: transform 0.3s ease;
+        }
+        .polaroid:hover { transform: rotate(0deg) scale(1.02); }
+        
+        .dark .polaroid { background: #24211d; }
+
+        .sticker {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.15);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            text-decoration: none;
+            color: white;
+            background: linear-gradient(145deg, #66bb6a 0%, #43a047 100%);
+        }
+        .sticker:hover { transform: translateY(-2px) scale(1.05); }
+
+        .pushpin {
+            border-radius: 50%;
+            box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.25), inset -2px -2px 4px rgba(0, 0, 0, 0.1);
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            z-index: 10;
+        }
+        .pushpin-red { background: radial-gradient(circle at 35% 35%, #e57373, #c62828); }
+
+        /* Animations */
+        @keyframes card-enter {
+            0% { opacity: 0; transform: translateY(20px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .card-enter-active { animation: card-enter 600ms cubic-bezier(0, 0, 0.2, 1) forwards; opacity: 0; }
+        
+        .float-animation { animation: float 3s ease-in-out infinite; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-6px) rotate(-1deg); }
+        }
+    </style>
+</head>
+<body class="paper-lined min-h-screen flex flex-col items-center pt-12 pb-24">
+
+    <!-- Theme Toggler -->
+    <button id="themeToggle" class="absolute top-4 right-4 p-2 text-2xl wiggle cursor-pointer bg-transparent border-none">
+        🌙
+    </button>
+
+    <!-- Hero Section -->
+    <header class="max-w-3xl w-full px-6 text-center mt-12 mb-16 relative">
+        <div class="washi-tape washi-yellow absolute -top-8 left-10 transform -rotate-6">Beta</div>
+        <div class="washi-tape washi-pink absolute -top-4 right-12 transform rotate-3">100% Offline</div>
+        
+        <h1 class="text-5xl md:text-7xl font-bold mb-4 text-[#d87c4b]">Nantee</h1>
+        <p class="text-xl md:text-2xl font-medium opacity-80 mb-8">Your personal budgeting companion.</p>
+        
+        <a href="https://play.google.com/store/apps/details?id=com.nantee.app" target="_blank" class="sticker float-animation inline-block mt-4">
+            ⬇ Get it on Google Play
+        </a>
+    </header>
+
+    <!-- Features Grid -->
+    <main class="max-w-5xl w-full px-6 grid grid-cols-1 md:grid-cols-3 gap-10 mt-8">
+        
+        <!-- Feature 1: Daily Budget -->
+        <div class="polaroid card-enter-active" style="animation-delay: 100ms;">
+            <div class="washi-tape washi-mint absolute -top-3 left-1/2 transform -translate-x-1/2 -rotate-2">Today</div>
+            <div class="bg-[#f5f0e6] h-40 mb-4 rounded flex items-center justify-center text-4xl dark:bg-[#2d2924]">
+                ☀️
+            </div>
+            <h3 class="text-xl font-bold mb-2">Safe to Spend</h3>
+            <p class="text-sm opacity-80">See a simple daily number so spending decisions feel lighter. No more guessing.</p>
+        </div>
+
+        <!-- Feature 2: The Vault -->
+        <div class="polaroid card-enter-active" style="animation-delay: 200ms;">
+            <div class="pushpin pushpin-red -top-3 left-1/2 transform -translate-x-1/2"></div>
+            <div class="bg-[#f5f0e6] h-40 mb-4 rounded flex items-center justify-center text-4xl dark:bg-[#2d2924]">
+                ⏳
+            </div>
+            <h3 class="text-xl font-bold mb-2">The Vault</h3>
+            <p class="text-sm opacity-80">Stop impulse buying. Add items to the vault, wait 24 hours, and decide later if it's a true need.</p>
+        </div>
+
+        <!-- Feature 3: Offline Privacy -->
+        <div class="polaroid card-enter-active" style="animation-delay: 300ms;">
+            <div class="washi-tape washi-yellow absolute -bottom-3 right-4 transform rotate-3">Private</div>
+            <div class="bg-[#f5f0e6] h-40 mb-4 rounded flex items-center justify-center text-4xl dark:bg-[#2d2924]">
+                🔒
+            </div>
+            <h3 class="text-xl font-bold mb-2">Local First</h3>
+            <p class="text-sm opacity-80">Your data stays on your device. No servers, no tracking, and no sign-ups required.</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-24 text-center opacity-60 text-sm">
+        <p>&copy; <span class="currentYear"></span> Nantee App. All rights reserved.</p>
+        <div class="mt-2 space-x-4">
+            <!-- <a href="#" class="hover:underline">Privacy Policy</a>
+            <a href="#" class="hover:underline">Contact</a> -->
+        </div>
+    </footer>
+
+    <!-- Simple JS for Dark Mode Toggle -->
+    <script>
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const body = document.body;
+
+        // Check system preference on load
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            body.classList.add('dark');
+            themeToggleBtn.textContent = '☀️';
+        }
+
+        document.querySelector('.currentYear').textContent = new Date().getFullYear();
+
+        themeToggleBtn.addEventListener('click', () => {
+            body.classList.toggle('dark');
+            if (body.classList.contains('dark')) {
+                themeToggleBtn.textContent = '☀️';
+            } else {
+                themeToggleBtn.textContent = '🌙';
+            }
+        });
+    </script>
+</body>
+</html>
